@@ -15,7 +15,9 @@ namespace Tidz.Editor
         private const string MenuRoot = "Tidz/Switch Scene/";
         private const int MenuPriority = 200;
 
-        private const bool IncludeAllProjectScenes = true;
+        // false = chỉ scene nằm trong Build Profile / Build Settings hiện hành (enabled).
+        // true  = quét toàn project (tất cả *.unity trong Assets/).
+        private const bool IncludeAllProjectScenes = false;
 
         private static readonly List<string> RegisteredPaths = new();
 
