@@ -1,5 +1,6 @@
 ﻿//using OdinSerializer;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -7,6 +8,16 @@ namespace Tidz
 {
     public static class LDataHelper
     {
+        static readonly Dictionary<string, byte[]> s_lastSaved = new Dictionary<string, byte[]>();
+
+        static bool SameBytes(byte[] a, byte[] b)
+        {
+            if (a == null || b == null || a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++)
+                if (a[i] != b[i]) return false;
+            return true;
+        }
+
         /// <summary>
         /// Save an object to disk using ES3.
         /// </summary>
@@ -17,8 +28,13 @@ namespace Tidz
         {
             try
             {
+                byte[] bytes = ES3.Serialize<T>(data, new ES3Settings(fileName));
+                if (s_lastSaved.TryGetValue(fileName, out var last) && SameBytes(last, bytes))
+                    return;
+
                 string key = typeof(T).Name;
                 ES3.Save<T>(key, data, fileName);
+                s_lastSaved[fileName] = bytes;
             }
             catch (Exception e)
             {
@@ -49,7 +65,10 @@ namespace Tidz
                     return null;
                 }
 
-                return ES3.Load<T>(key, fileName);
+                T data = ES3.Load<T>(key, fileName);
+                if (data != null)
+                    s_lastSaved[fileName] = ES3.Serialize<T>(data, new ES3Settings(fileName));
+                return data;
             }
             catch (Exception e)
             {
@@ -64,6 +83,7 @@ namespace Tidz
         /// <param name="fileName">The .es3 file name to delete.</param>
         public static void DeleteInDevice(string fileName)
         {
+            s_lastSaved.Remove(fileName);
             try
             {
                 if (ES3.FileExists(fileName))
@@ -82,6 +102,7 @@ namespace Tidz
         /// </summary>
         public static void DeleteAllInDevice()
         {
+            s_lastSaved.Clear();
             try
             {
                 var path = Path.Combine(Application.persistentDataPath, "ES3Files");
