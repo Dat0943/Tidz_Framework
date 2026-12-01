@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-BaXoai Framework is a Unity UPM package (Unity 6000.2+) providing architectural patterns, UI utilities, data management, and extension methods for 2D/3D game development. It is installed via Git URL into Unity projects.
+Tidz Framework is a Unity UPM package (Unity 6000.2+) providing architectural patterns, UI utilities, data management, and extension methods for 2D/3D game development. It is installed via Git URL into Unity projects.
 
-**Single assembly**: `BaXoai.asmdef` — all runtime code compiles into one assembly under the `BaXoai` namespace.
+**Assemblies**: `Tidz.asmdef` — all runtime code compiles into one assembly under the `Tidz` namespace. `Editor/Inspector/Tidz.Editor.asmdef` — editor-only assembly (`Tidz.Editors` namespace) for the custom inspector.
 
 ## Build & Development
 
@@ -27,8 +27,9 @@ All source lives under `Base Framework/Runtime/`:
 - **Extensions/** — Extension methods for C# collections and Unity types (Transform, Vector, Color, etc.)
 - **Ultilities/** — Audio, Scene loading, Popup dialogs, Button animations, SpringMotion, CoroutineRunner
 - **Diagnostics/** — `LDebug.cs` generic-type-aware logging
-- `Editor/` — Editor tools and ScriptableObject factory utilities
-- `Plugins/` — Bundled third-party: Easy Save 3, DOTween, Odin Inspector
+- **Inspector/** — `Tidz.Inspector` attributes (`Button`, `Title`, `FoldoutGroup`, `BoxGroup`, `HorizontalGroup`, `ShowIf`/`HideIf`/`EnableIf` with `@expression` support, `ReadOnly`, `LabelText`, `ValueDropdown`, `PreviewField`, `InlineButton`, `ListDrawerSettings`, ...), same names and usage as Odin Inspector
+- `Editor/` — Editor tools and ScriptableObject factory utilities; `Editor/Inspector/` draws the `Tidz.Inspector` attributes (fallback editor for every `MonoBehaviour`/`ScriptableObject`, expression evaluator, polymorphic `[SerializeReference]` lists)
+- `Plugins/` — Bundled third-party: Easy Save 3, DOTween
 
 ### Key Dependencies
 
@@ -38,9 +39,9 @@ All source lives under `Base Framework/Runtime/`:
 | DOTween | Tween animations in View system | Yes |
 | UniTask | async/await throughout | Yes |
 | Unity Addressables | Asset loading | Yes |
-| Odin Inspector | Editor attributes (optional compile symbol) | No |
+| Tidz Inspector (built-in) | Editor attributes, replaces Odin Inspector | Yes |
 
-Optional scripting define symbols: `ODIN_INSPECTOR`, `DOTWEEN`
+Optional scripting define symbols: `DOTWEEN`. Odin Inspector is no longer used: do not add `Sirenix` references, use `Tidz.Inspector` instead.
 
 ### Core Patterns
 

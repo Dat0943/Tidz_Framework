@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using Tidz.Inspector;
 using System;
 using UnityEngine;
 

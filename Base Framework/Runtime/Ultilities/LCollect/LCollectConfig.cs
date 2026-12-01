@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using Tidz.Inspector;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -95,12 +95,13 @@ namespace Tidz
 
         private void BeginDrawListElement(int index)
         {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.BeginBox(_steps[index].displayName);
+            UnityEditor.EditorGUILayout.BeginVertical(UnityEditor.EditorStyles.helpBox);
+            UnityEditor.EditorGUILayout.LabelField(_steps[index].displayName, UnityEditor.EditorStyles.boldLabel);
         }
 
         private void EndDrawListElement(int index)
         {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.EndBox();
+            UnityEditor.EditorGUILayout.EndVertical();
         }
 
 #endif

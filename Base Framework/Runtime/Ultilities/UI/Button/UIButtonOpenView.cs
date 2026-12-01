@@ -1,5 +1,5 @@
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
+using Tidz.Inspector;
 using System;
 using UnityEngine;
 using UnityEngine.AddressableAssets;

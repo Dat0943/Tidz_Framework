@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using Tidz.Inspector;
 using UnityEngine;
 using UnityEngine.Events;
 

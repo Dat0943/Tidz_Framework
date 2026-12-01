@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
-using Sirenix.OdinInspector;
+using Tidz.Inspector;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using Cysharp.Threading.Tasks;

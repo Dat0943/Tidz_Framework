@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Tidz
 {
     [CustomEditor(typeof(AnimationSequence))]
-    public class AnimationSequenceInspector : Sirenix.OdinInspector.Editor.OdinEditor
+    public class AnimationSequenceInspector : Tidz.Editors.TidzInspectorEditor
     {
         protected override void OnEnable()
         {

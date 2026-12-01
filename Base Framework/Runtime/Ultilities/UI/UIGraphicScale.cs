@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using Tidz.Inspector;
 
 namespace Tidz
 {
