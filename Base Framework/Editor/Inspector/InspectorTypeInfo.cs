@@ -181,6 +181,8 @@ namespace Tidz.Editors
                 }
             }
 
+            _declaredGroups = new HashSet<string>(Members.SelectMany(m => m.GetAll<InspectorGroupAttribute>()).Select(g => g.GroupID));
+
             foreach (var m in Members.Where(m => m.DeclarationIndex >= 0).OrderBy(m => m.DeclarationIndex))
             {
                 var groups = m.GetAll<InspectorGroupAttribute>().ToList();
@@ -188,7 +190,7 @@ namespace Tidz.Editors
                 if (groups.Count > 0)
                 {
                     foreach (var g in groups) EnsureGroup(g.GroupID, g);
-                    var deepest = groups.OrderByDescending(g => g.GroupID.Count(c => c == '/')).First();
+                    var deepest = groups.OrderByDescending(g => SplitPath(g.GroupID).Count).First();
                     target = EnsureGroup(deepest.GroupID, deepest);
                 }
                 target.Children.Add(m);
@@ -197,12 +199,33 @@ namespace Tidz.Editors
             SortGroup(Root);
         }
 
+        HashSet<string> _declaredGroups = new HashSet<string>();
+
+        List<string> SplitPath(string path)
+        {
+            var raw = path.Split('/');
+            var parts = new List<string>();
+            string prefix = "";
+            string segment = "";
+            for (int i = 0; i < raw.Length; i++)
+            {
+                prefix = i == 0 ? raw[0] : prefix + "/" + raw[i];
+                segment = segment.Length == 0 ? raw[i] : segment + "/" + raw[i];
+                if (i == raw.Length - 1 || _declaredGroups.Contains(prefix))
+                {
+                    parts.Add(segment);
+                    segment = "";
+                }
+            }
+            return parts;
+        }
+
         InspectorGroup EnsureGroup(string path, InspectorGroupAttribute attr)
         {
-            var parts = path.Split('/');
+            var parts = SplitPath(path);
             var node = Root;
             string current = "";
-            for (int i = 0; i < parts.Length; i++)
+            for (int i = 0; i < parts.Count; i++)
             {
                 current = i == 0 ? parts[0] : current + "/" + parts[i];
                 InspectorGroup child = null;
@@ -213,7 +236,7 @@ namespace Tidz.Editors
                     child = new InspectorGroup { Path = current, Label = parts[i] };
                     node.Children.Add(child);
                 }
-                if (i == parts.Length - 1 && attr != null)
+                if (i == parts.Count - 1 && attr != null)
                 {
                     if (child.Attribute == null)
                     {
@@ -224,7 +247,8 @@ namespace Tidz.Editors
                     {
                         child.Order = attr.Order;
                     }
-                    string defaultName = parts[i];
+                    int slash = attr.GroupID.LastIndexOf('/');
+                    string defaultName = slash >= 0 ? attr.GroupID.Substring(slash + 1) : attr.GroupID;
                     if (!string.IsNullOrEmpty(attr.GroupName) && attr.GroupName != defaultName) child.Label = attr.GroupName;
                 }
                 node = child;

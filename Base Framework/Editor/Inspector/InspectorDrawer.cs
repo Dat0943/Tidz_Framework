@@ -464,7 +464,8 @@ namespace Tidz.Editors
                     return;
                 }
             }
-            else if (prop.propertyType == SerializedPropertyType.Generic && prop.hasVisibleChildren && InspectorTypeInfo.TypeUsesTidz(fieldType))
+            else if (prop.propertyType == SerializedPropertyType.Generic && prop.hasVisibleChildren
+                     && (InspectorTypeInfo.TypeUsesTidz(fieldType) || m.Has<HideLabelAttribute>() || m.Has<InlinePropertyAttribute>()))
             {
                 DrawDecorators(m);
                 bool hideLabel = m.Has<HideLabelAttribute>();
